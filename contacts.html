@@ -97,59 +97,11 @@
     <main class="page-content">
         <section class="container reveal">
             <h1 class="section-title center-text">Contatti</h1>
-            <p class="section-text center-text">Hai domande, feedback o una segnalazione da farci? Scrivici
-                direttamente.</p>
-
+            <p id="contacts-status" class="section-text center-text">Il modulo di contatto è temporaneamente non disponibile.</p>
             <div class="contact-container">
-                <div class="glass-card">
-                    <form id="contact-form" class="contact-form" action="/api/contact"
-                        method="POST" accept-charset="UTF-8" data-min-submit-ms="4000">
-                        <!-- Honeypot anti-bot -->
-                        <div class="hidden-field" aria-hidden="true">
-                            <label for="honeypot">Non compilare se sei umano</label>
-                            <input type="text" id="honeypot" name="honeypot" tabindex="-1" autocomplete="off">
-                        </div>
-                        <input type="hidden" id="form-start" name="form_start" value="">
-
-                        <div class="form-group">
-                            <label for="reason">Motivo del contatto</label>
-                            <select id="reason" name="reason" class="form-control">
-                                <option value="feedback">Domande o Feedback</option>
-                                <option value="bug">Segnalazione di un bug</option>
-                                <option value="feature">Proposta nuova funzionalità</option>
-                                <option value="other">Altro</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="name">Nome</label>
-                            <input type="text" id="name" name="name" class="form-control" placeholder="Il tuo nome"
-                                autocomplete="name" maxlength="120" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" class="form-control"
-                                placeholder="la-tua@email.it" autocomplete="email" maxlength="160" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Messaggio</label>
-                            <textarea id="message" name="message" class="form-control"
-                                placeholder="Descrivi qui la tua richiesta o segnalazione..." maxlength="3000"
-                                required></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary full-width">Invia messaggio</button>
-                    </form>
-                    <p class="microcopy form-disclaimer">Il messaggio viene consegnato tramite un servizio di terze parti solo per l’invio. Nessun tracciamento o utilizzo marketing.</p>
-                    <p id="form-feedback" class="form-feedback" hidden aria-live="polite"></p>
-                    <div id="success-message" class="success-message" hidden aria-live="polite">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <p>Grazie! Il tuo messaggio è stato inviato correttamente.</p>
-                    </div>
+                <div class="glass-card center-text" style="padding: 1.5rem;">
+                    <a class="btn btn-primary" id="contacts-source" href="https://github.com/ozzirr/balance-app-v1" target="_blank" rel="noopener noreferrer">Codice sorgente su GitHub</a>
                 </div>
-
                 <div class="social-links">
                     <a href="https://github.com/ozzirr/balance-app-v1" target="_blank" class="social-link"
                         title="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -177,13 +129,6 @@
             </div>
         </div>
     </footer>
-
-    <script>
-        window.va = window.va || function () {
-            (window.vaq = window.vaq || []).push(arguments);
-        };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
     <script src="i18n.js"></script>
     <script src="script.js"></script>
 </body>

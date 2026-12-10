@@ -2565,16 +2565,16 @@
     }
 
     function getPageKey() {
-        const path = window.location.pathname.split('/').pop() || 'index.html';
+        const path = window.location.pathname.replace(/\/$/, '').split('/').pop() || 'index.html';
         if (path === '' || path === 'index.html') return 'home';
-        if (path === 'balancepro.html') return 'balancepro';
-        if (path === 'lp-simple.html') return 'lpSimple';
-        if (path === 'lp-investors.html') return 'lpInvestors';
-        if (path === 'lp-privacy.html') return 'lpPrivacy';
-        if (path === 'roadmap.html') return 'roadmap';
-        if (path === 'privacy.html') return 'privacy';
-        if (path === 'terms.html') return 'terms';
-        if (path === 'contacts.html') return 'contacts';
+        if (path === 'balancepro.html' || path === 'balancepro') return 'balancepro';
+        if (path === 'lp-simple.html' || path === 'lp-simple') return 'lpSimple';
+        if (path === 'lp-investors.html' || path === 'lp-investors') return 'lpInvestors';
+        if (path === 'lp-privacy.html' || path === 'lp-privacy') return 'lpPrivacy';
+        if (path === 'roadmap.html' || path === 'roadmap') return 'roadmap';
+        if (path === 'privacy.html' || path === 'privacy') return 'privacy';
+        if (path === 'terms.html' || path === 'terms') return 'terms';
+        if (path === 'contacts.html' || path === 'contacts') return 'contacts';
         return 'home';
     }
 
@@ -2969,6 +2969,15 @@
         options.forEach((option, index) => {
             if (page.form.reasonOptions[index] !== undefined) option.textContent = page.form.reasonOptions[index];
         });
+        const heading = document.documentElement.lang.toLowerCase().split('-')[0];
+        const unavailable = {
+            it: ['Il modulo di contatto è temporaneamente non disponibile.', 'Codice sorgente su GitHub'],
+            en: ['The contact form is temporarily unavailable.', 'Source code on GitHub'],
+            pt: ['O formulário de contacto está temporariamente indisponível.', 'Código-fonte no GitHub']
+        }[heading] || ['The contact form is temporarily unavailable.', 'Source code on GitHub'];
+        setText('#contacts-status', unavailable[0]);
+        setText('#contacts-source', unavailable[1]);
+
     }
 
     function applyDataI18nAttributes(langCopy) {
